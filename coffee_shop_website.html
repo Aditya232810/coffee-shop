@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vesper Coffee Co.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=Cormorant+Garamond:ital,wght@1,300;1,500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; overflow-x: hidden; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 22px 48px;
+      background: transparent;
+      transition: background 0.4s;
+    }
+    nav.scrolled { background: rgba(10,8,6,0.92); backdrop-filter: blur(8px); }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-weight: 900;
+      letter-spacing: 0.05em; color: #F5E6C8;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      color: #F5E6C8; text-decoration: none;
+      font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase;
+      opacity: 0.85; transition: opacity 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; }
+
+    /* ══════════════════════════════════════════
+       PAGE 1 — HERO / HOME  (dark, moody espresso)
+    ══════════════════════════════════════════ */
+    #home {
+      min-height: 100vh;
+      background: #0E0A06;
+      display: grid; grid-template-columns: 1fr 1fr;
+      position: relative; overflow: hidden;
+    }
+    .home-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 130px 64px 80px 64px; z-index: 2;
+    }
+    .home-eyebrow {
+      font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: #C8955A; margin-bottom: 24px;
+    }
+    .home-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 5vw, 5.5rem);
+      line-height: 1.05; font-weight: 900;
+      color: #F5E6C8;
+    }
+    .home-headline em {
+      font-style: italic; color: #C8955A;
+      font-family: 'Cormorant Garamond', serif; font-size: 1.15em;
+    }
+    .home-sub {
+      margin-top: 28px; max-width: 420px;
+      color: #9A8A78; font-size: 1rem; line-height: 1.75;
+    }
+    .home-cta-row { display: flex; gap: 16px; margin-top: 44px; align-items: center; }
+    .btn-primary {
+      background: #C8955A; color: #0E0A06;
+      padding: 14px 32px; border: none; border-radius: 2px;
+      font-family: 'DM Sans', sans-serif; font-weight: 500;
+      font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase;
+      cursor: pointer; text-decoration: none; transition: background 0.2s;
+    }
+    .btn-primary:hover { background: #D9A86C; }
+    .btn-ghost {
+      color: #F5E6C8; font-size: 0.85rem; letter-spacing: 0.1em;
+      text-transform: uppercase; text-decoration: none; opacity: 0.7;
+      transition: opacity 0.2s; display: flex; align-items: center; gap: 8px;
+    }
+    .btn-ghost:hover { opacity: 1; }
+    .home-stats {
+      margin-top: 72px; display: flex; gap: 48px;
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif; font-size: 2.4rem;
+      font-weight: 900; color: #C8955A;
+    }
+    .stat-label { font-size: 0.75rem; color: #6B5C4E; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 2px; }
+
+    .home-right {
+      position: relative; overflow: hidden;
+    }
+    .home-right img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: brightness(0.75) saturate(1.1);
+    }
+    .home-right::before {
+      content: ''; position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(to right, #0E0A06 0%, transparent 40%);
+    }
+    .grain-overlay {
+      position: absolute; inset: 0; z-index: 2; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.5;
+    }
+    .scroll-hint {
+      position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: #6B5C4E; font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+      z-index: 10;
+    }
+    .scroll-line {
+      width: 1px; height: 48px; background: linear-gradient(to bottom, #C8955A, transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse { 0%,100%{opacity:0.3} 50%{opacity:1} }
+
+    /* ══════════════════════════════════════════
+       PAGE 2 — MENU  (warm cream & forest green)
+    ══════════════════════════════════════════ */
+    #menu {
+      background: #F7F1E8;
+      padding: 100px 0 120px;
+    }
+    .menu-header { text-align: center; padding: 0 24px; }
+    .section-tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.25em;
+      text-transform: uppercase; color: #2D5A3D;
+      border: 1px solid #2D5A3D; padding: 6px 16px; margin-bottom: 20px;
+    }
+    .menu-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 4.5vw, 4rem);
+      font-weight: 900; color: #1C1208; line-height: 1.1;
+    }
+    .menu-title em {
+      font-style: italic; color: #2D5A3D;
+      font-family: 'Cormorant Garamond', serif;
+    }
+    .menu-desc {
+      max-width: 480px; margin: 20px auto 0;
+      color: #7A6A55; font-size: 1rem; line-height: 1.8;
+    }
+
+    .menu-tabs {
+      display: flex; justify-content: center; gap: 0;
+      margin: 52px auto 0; border-bottom: 2px solid #DDD3C2;
+      width: fit-content;
+    }
+    .menu-tab {
+      padding: 12px 32px; cursor: pointer; font-size: 0.82rem;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: #9A8A78; border: none; background: none;
+      border-bottom: 2px solid transparent; margin-bottom: -2px;
+      transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+    }
+    .menu-tab.active { color: #2D5A3D; border-bottom-color: #2D5A3D; font-weight: 500; }
+
+    .menu-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 2px; margin-top: 52px; padding: 0;
+    }
+    .menu-card {
+      background: #fff; padding: 40px 36px;
+      transition: transform 0.25s; cursor: default;
+      position: relative; overflow: hidden;
+    }
+    .menu-card:hover { transform: translateY(-4px); z-index: 2; }
+    .menu-card::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 100%; height: 3px; background: #2D5A3D;
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .menu-card:hover::after { transform: scaleX(1); }
+    .card-img {
+      width: 100%; height: 200px; object-fit: cover;
+      border-radius: 2px; margin-bottom: 24px;
+    }
+    .card-category {
+      font-size: 0.65rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: #2D5A3D; margin-bottom: 10px;
+    }
+    .card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 700; color: #1C1208;
+      margin-bottom: 10px;
+    }
+    .card-desc { font-size: 0.88rem; color: #8A7A68; line-height: 1.7; }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; }
+    .card-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; color: #C8955A;
+    }
+    .card-badge {
+      font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+      background: #EAF2EC; color: #2D5A3D; padding: 5px 12px;
+    }
+
+    .menu-banner {
+      margin: 80px 48px 0;
+      background: #2D5A3D;
+      display: grid; grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+    }
+    .banner-text { padding: 64px; }
+    .banner-title {
+      font-family: 'Playfair Display', serif; font-size: 2.6rem;
+      font-weight: 900; color: #F5E6C8; line-height: 1.1;
+    }
+    .banner-title em { font-style: italic; color: #C8D8A8; }
+    .banner-sub { color: #9ABF8A; margin-top: 16px; line-height: 1.8; }
+    .banner-btn {
+      display: inline-block; margin-top: 32px;
+      background: #F5E6C8; color: #2D5A3D;
+      padding: 14px 36px; font-size: 0.82rem;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      font-weight: 500; text-decoration: none; transition: background 0.2s;
+    }
+    .banner-btn:hover { background: #fff; }
+    .banner-img { position: relative; overflow: hidden; }
+    .banner-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ══════════════════════════════════════════
+       PAGE 3 — STORY / CONTACT  (slate + blush)
+    ══════════════════════════════════════════ */
+    #story {
+      background: #1A1F2E;
+      min-height: 100vh;
+    }
+    .story-hero {
+      position: relative; height: 70vh; overflow: hidden;
+    }
+    .story-hero img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: brightness(0.45) saturate(0.9);
+    }
+    .story-hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 40%, #1A1F2E 100%);
+    }
+    .story-hero-text {
+      position: absolute; bottom: 72px; left: 80px; right: 80px;
+    }
+    .story-tag {
+      font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: #E8A4B0; margin-bottom: 16px;
+    }
+    .story-hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 6vw, 6rem);
+      font-weight: 900; color: #F0EBE3; line-height: 1.0;
+    }
+    .story-hero-title em {
+      font-style: italic; color: #E8A4B0;
+      font-family: 'Cormorant Garamond', serif; font-size: 1.1em;
+    }
+
+    .story-body {
+      display: grid; grid-template-columns: 5fr 4fr;
+      gap: 80px; padding: 96px 80px;
+    }
+    .story-text-col {}
+    .story-lead {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; color: #E8A4B0;
+      line-height: 1.5; font-style: italic; margin-bottom: 32px;
+    }
+    .story-body-text {
+      color: #8A95AA; font-size: 0.97rem; line-height: 1.9;
+      margin-bottom: 24px;
+    }
+    .story-values {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+      margin-top: 52px;
+    }
+    .value-item {}
+    .value-num {
+      font-family: 'Playfair Display', serif; font-size: 3rem;
+      color: #E8A4B0; font-weight: 900; line-height: 1;
+    }
+    .value-label { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: #5A6478; margin-top: 4px; }
+    .value-desc { font-size: 0.85rem; color: #7A8598; margin-top: 8px; line-height: 1.7; }
+
+    .story-right-col {}
+    .story-img-stack { position: relative; }
+    .story-img-main {
+      width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block;
+      filter: brightness(0.85) saturate(0.9);
+    }
+    .story-img-accent {
+      position: absolute; bottom: -32px; left: -32px;
+      width: 58%; aspect-ratio: 1; object-fit: cover;
+      border: 6px solid #1A1F2E;
+      filter: brightness(0.85);
+    }
+    .story-quote {
+      margin-top: 68px; padding: 36px;
+      border-left: 3px solid #E8A4B0;
+      background: rgba(232,164,176,0.05);
+    }
+    .story-quote p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem; font-style: italic;
+      color: #C8D0DC; line-height: 1.6;
+    }
+    .story-quote cite { display: block; margin-top: 14px; font-style: normal; font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase; color: #E8A4B0; }
+
+    /* Contact strip */
+    .contact-strip {
+      background: #131722;
+      padding: 80px;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+    }
+    .contact-block {}
+    .contact-label {
+      font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: #E8A4B0; margin-bottom: 12px;
+    }
+    .contact-value {
+      font-family: 'Playfair Display', serif; font-size: 1.2rem;
+      color: #E8E0D5; margin-bottom: 6px;
+    }
+    .contact-sub { font-size: 0.84rem; color: #5A6478; line-height: 1.7; }
+
+    .contact-form { grid-column: span 2; }
+    .form-title {
+      font-family: 'Playfair Display', serif; font-size: 1.8rem;
+      color: #E8E0D5; margin-bottom: 28px;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .form-input, .form-textarea {
+      width: 100%; padding: 14px 18px;
+      background: #1E2436; border: 1px solid #2E3448;
+      color: #C8D0DC; font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+      border-radius: 2px; outline: none; transition: border-color 0.2s;
+    }
+    .form-input:focus, .form-textarea:focus { border-color: #E8A4B0; }
+    .form-input::placeholder, .form-textarea::placeholder { color: #4A5368; }
+    .form-textarea { resize: vertical; min-height: 120px; margin-bottom: 16px; }
+    .form-submit {
+      background: #E8A4B0; color: #1A1F2E; border: none;
+      padding: 14px 40px; font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase;
+      font-weight: 500; cursor: pointer; transition: background 0.2s;
+    }
+    .form-submit:hover { background: #F0B8C2; }
+
+    /* Footer */
+    footer {
+      background: #0D1019; padding: 36px 80px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif; font-size: 1.2rem;
+      color: #4A5368; font-weight: 900;
+    }
+    .footer-note { font-size: 0.75rem; color: #3A4054; }
+    .footer-socials { display: flex; gap: 20px; }
+    .footer-socials a { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: #4A5368; text-decoration: none; transition: color 0.2s; }
+    .footer-socials a:hover { color: #E8A4B0; }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      #home { grid-template-columns: 1fr; }
+      .home-right { height: 50vh; }
+      .home-left { padding: 110px 28px 60px; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .menu-banner { grid-template-columns: 1fr; }
+      .banner-img { height: 220px; }
+      .story-body { grid-template-columns: 1fr; gap: 48px; padding: 60px 28px; }
+      .story-hero-text { left: 28px; right: 28px; }
+      .contact-strip { grid-template-columns: 1fr; padding: 48px 28px; }
+      .contact-form { grid-column: span 1; }
+      nav { padding: 18px 24px; }
+      .nav-links { gap: 18px; }
+      footer { flex-direction: column; gap: 12px; padding: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <a class="nav-logo" href="#home">Vesper</a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#story">Our Story</a></li>
+    </ul>
+  </nav>
+
+  <!-- ══ PAGE 1: HOME ══ -->
+  <section id="home">
+    <div class="home-left">
+      <p class="home-eyebrow">Est. 2018 · Artisan Coffee House</p>
+      <h1 class="home-headline">
+        Where Every<br/>Cup Tells a<br/><em>Story.</em>
+      </h1>
+      <p class="home-sub">Sourced from high-altitude farms, roasted in small batches, and brewed with the care of a craft you can taste.</p>
+      <div class="home-cta-row">
+        <a href="#menu" class="btn-primary">Explore Menu</a>
+        <a href="#story" class="btn-ghost">Our Journey →</a>
+      </div>
+      <div class="home-stats">
+        <div>
+          <div class="stat-num">14</div>
+          <div class="stat-label">Origins</div>
+        </div>
+        <div>
+          <div class="stat-num">32</div>
+          <div class="stat-label">Blends</div>
+        </div>
+        <div>
+          <div class="stat-num">6yr</div>
+          <div class="stat-label">Roasting</div>
+        </div>
+      </div>
+    </div>
+    <div class="home-right">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900&auto=format&fit=crop" alt="Coffee being poured" />
+    </div>
+    <div class="grain-overlay"></div>
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ══ PAGE 2: MENU ══ -->
+  <section id="menu">
+    <div class="menu-header">
+      <span class="section-tag">The Menu</span>
+      <h2 class="menu-title">Crafted with<br/><em>Intention</em></h2>
+      <p class="menu-desc">Every item on our menu is a careful balance of flavour, origin, and season. Nothing here is accidental.</p>
+    </div>
+
+    <div class="menu-tabs">
+      <button class="menu-tab active">Espresso</button>
+      <button class="menu-tab">Pour-Over</button>
+      <button class="menu-tab">Pastries</button>
+    </div>
+
+    <div class="menu-grid">
+      <div class="menu-card">
+        <img class="card-img" src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=600&auto=format&fit=crop" alt="Cortado" />
+        <div class="card-category">Espresso</div>
+        <div class="card-name">Cortado</div>
+        <div class="card-desc">Equal parts espresso and steamed milk. Clarity and warmth in a single sip — our most requested morning ritual.</div>
+        <div class="card-footer">
+          <span class="card-price">₹ 280</span>
+          <span class="card-badge">Bestseller</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img class="card-img" src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600&auto=format&fit=crop" alt="Flat White" />
+        <div class="card-category">Espresso</div>
+        <div class="card-name">Flat White</div>
+        <div class="card-desc">Velvety microfoam over a ristretto double shot. The Australian answer to a perfect morning — bold, silky, precise.</div>
+        <div class="card-footer">
+          <span class="card-price">₹ 320</span>
+          <span class="card-badge">Signature</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img class="card-img" src="https://images.unsplash.com/photo-1551030173-122aabc4489c?w=600&auto=format&fit=crop" alt="Cold Brew" />
+        <div class="card-category">Cold Brew</div>
+        <div class="card-name">Midnight Brew</div>
+        <div class="card-desc">18-hour cold steeped Ethiopian single-origin. Low acidity, chocolate and berry notes. Served over glacier ice.</div>
+        <div class="card-footer">
+          <span class="card-price">₹ 380</span>
+          <span class="card-badge">Seasonal</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-banner">
+      <div class="banner-text">
+        <div class="banner-title">The Seasonal<br/><em>Reserve Series</em></div>
+        <p class="banner-sub">Every quarter, we curate a limited collection of micro-lot coffees — beans grown at altitude with stories worth tasting. Available only while they last.</p>
+        <a href="#story" class="banner-btn">Learn the Craft</a>
+      </div>
+      <div class="banner-img">
+        <img src="https://images.unsplash.com/photo-1611854779393-1b2da9d400fe?w=700&auto=format&fit=crop" alt="Coffee beans roasting" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ PAGE 3: STORY + CONTACT ══ -->
+  <section id="story">
+    <div class="story-hero">
+      <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=1400&auto=format&fit=crop" alt="Coffee farm at sunrise" />
+      <div class="story-hero-overlay"></div>
+      <div class="story-hero-text">
+        <p class="story-tag">Our Story</p>
+        <h2 class="story-hero-title">Rooted in the<br/><em>Hills of Origin</em></h2>
+      </div>
+    </div>
+
+    <div class="story-body">
+      <div class="story-text-col">
+        <p class="story-lead">"We didn't open a coffee shop. We built a bridge between farmers and the people who drink their work."</p>
+        <p class="story-body-text">Vesper began in 2018 when our founder Riya returned from a sourcing trip to Coorg and couldn't stop thinking about how far the coffee had travelled — and how little of that journey most people knew. She believed the cup should hold the story.</p>
+        <p class="story-body-text">We work directly with 14 farms across India, Ethiopia, and Colombia. No brokers, no auctions. Just long-term relationships with growers who share our obsession with quality — and who receive fair prices, every single time.</p>
+        <p class="story-body-text">Our roastery in Mohali is small by design. We roast twice a week in 5kg batches, which means everything you drink was roasted within the last seven days. Freshness isn't a tagline here. It's a policy.</p>
+
+        <div class="story-values">
+          <div class="value-item">
+            <div class="value-num">14</div>
+            <div class="value-label">Farm Partners</div>
+            <div class="value-desc">Direct relationships, no intermediaries.</div>
+          </div>
+          <div class="value-item">
+            <div class="value-num">7d</div>
+            <div class="value-label">Max Roast Age</div>
+            <div class="value-desc">Always roasted fresh, never sitting long.</div>
+          </div>
+          <div class="value-item">
+            <div class="value-num">100%</div>
+            <div class="value-label">Fair Trade</div>
+            <div class="value-desc">Every purchase benefits the grower directly.</div>
+          </div>
+          <div class="value-item">
+            <div class="value-num">0</div>
+            <div class="value-label">Waste Policy</div>
+            <div class="value-desc">Spent grounds composted back to local farms.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="story-right-col">
+        <div class="story-img-stack">
+          <img class="story-img-main" src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=700&auto=format&fit=crop" alt="Inside Vesper coffee shop" />
+          <img class="story-img-accent" src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=400&auto=format&fit=crop" alt="Barista at work" />
+        </div>
+        <div class="story-quote">
+          <p>"Good coffee needs nothing added. It only needs the right hands — from the farmer to the barista."</p>
+          <cite>— Riya Kapoor, Founder</cite>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-strip">
+      <div class="contact-block">
+        <div class="contact-label">Visit Us</div>
+        <div class="contact-value">Vesper Coffee Co.</div>
+        <div class="contact-sub">Phase 10, Sector 64<br/>Mohali, Punjab 160062<br/>Mon–Sun · 7am – 9pm</div>
+      </div>
+
+      <div class="contact-form">
+        <div class="form-title">Say Hello</div>
+        <div class="form-row">
+          <input class="form-input" type="text" placeholder="Your name" />
+          <input class="form-input" type="email" placeholder="Email address" />
+        </div>
+        <textarea class="form-textarea" placeholder="What's on your mind? Events, sourcing, wholesale — we'd love to hear."></textarea>
+        <button class="form-submit">Send Message</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">Vesper</div>
+    <div class="footer-note">© 2026 Vesper Coffee Co. — Mohali, India</div>
+    <div class="footer-socials">
+      <a href="#">Instagram</a>
+      <a href="#">Facebook</a>
+      <a href="#">Zomato</a>
+    </div>
+  </footer>
+
+  <script>
+    // Nav scroll effect
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Menu tabs (visual toggle only)
+    document.querySelectorAll('.menu-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
